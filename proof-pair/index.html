@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Proof Pair — an open working spec for provable delegation · v0</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="description" content="The Proof Pair: mandate in, receipt out — delegation made provable at both ends. An open working specification (CC-BY 4.0) for verifiable agent authority and attribution. v0, 2026-07-04." />
+<link rel="canonical" href="https://the-aios.org/proof-pair/" />
+<meta property="og:title" content="The Proof Pair — an open working spec for provable delegation" />
+<meta property="og:description" content="Mandate in, receipt out — delegation made provable at both ends. Open, CC-BY 4.0, implementable by anyone." />
+<meta property="og:url" content="https://the-aios.org/proof-pair/" />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ffffff; --ink:#1b1b1f; --ink-muted:#55555e; --ink-subtle:#8a8a94;
+    --accent:#e04a3b; --hairline:#e6e6ea; --wash:#f7f7f9; --code:#f2f2f5;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .topbar{border-bottom:1px solid var(--hairline);background:var(--paper);position:sticky;top:0;z-index:10}
+  .topbar .in{max-width:880px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+  .topbar a{color:var(--ink-muted);text-decoration:none}
+  .topbar a:hover{color:var(--accent)}
+  .topbar .home{text-transform:uppercase;letter-spacing:.22em;font-weight:600;color:var(--ink)}
+  .topbar .home .dot{color:var(--accent)}
+  main{max-width:880px;margin:0 auto;padding:52px 24px 96px}
+  h1{font-size:clamp(34px,5.4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2em 0 .1em}
+  h1 + h3{font-size:clamp(17px,2.4vw,21px);font-weight:500;color:var(--ink-muted);letter-spacing:-.01em;
+    margin:0 0 1.6em;line-height:1.45}
+  h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:2.4em 0 .7em;padding-top:1.2em;
+    border-top:1px solid var(--hairline)}
+  h3{font-size:19px;font-weight:650;letter-spacing:-.01em;margin:1.9em 0 .55em}
+  p{margin:.85em 0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:var(--accent)}
+  strong{font-weight:650}
+  code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:.14em .4em;border-radius:5px}
+  pre{background:var(--wash);border:1px solid var(--hairline);border-radius:10px;padding:18px 20px;
+    overflow-x:auto;font-size:13.5px;line-height:1.6}
+  pre code{background:none;padding:0;font-size:inherit}
+  blockquote{margin:1.2em 0;padding:.9em 1.2em;border-left:3px solid var(--accent);
+    background:var(--wash);border-radius:0 10px 10px 0;color:var(--ink-muted)}
+  blockquote p{margin:.4em 0}
+  .tablewrap{overflow-x:auto;margin:1.2em 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--ink-subtle);text-align:left;padding:10px 12px;border-bottom:2px solid var(--hairline)}
+  td{padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top}
+  ul,ol{padding-left:1.4em}
+  li{margin:.35em 0}
+  hr{border:none;border-top:1px solid var(--hairline);margin:2.6em 0}
+  .foot{border-top:1px solid var(--hairline);margin-top:64px;padding-top:26px;
+    font-size:13px;color:var(--ink-subtle);line-height:1.7}
+  .foot a{color:var(--ink-muted)}
+  @media(max-width:640px){main{padding:36px 18px 72px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="in">
+  <a class="home" href="/">THE AIOS <span class="dot">·</span> GUARDIAN</a>
+  <span><a href="https://the-aios.com/standards/">standards ↗</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/The-AIOS">github ↗</a></span>
+</div></nav>
+<main>
+<h1 id="the-proof-pair">The Proof Pair</h1>
+<h3
+id="mandate-in-receipt-out--delegation-made-provable-at-both-ends">Mandate
+in, receipt out — delegation made provable at both ends</h3>
+<p><strong>Version:</strong> v0 (working draft) · <strong>Date:</strong>
+2026-07-04 <strong>Status:</strong> Open working spec, <strong>CC-BY
+4.0</strong> (text) with a <strong>patent non-assertion
+commitment</strong> for implementations (covenant text accompanies this
+specification). Anyone may implement it. <strong>Canonical home +
+namespace:</strong> <code>the-aios.org/proof-pair/</code> · rendered +
+announced at <code>the-aios.com/standards/</code>.
+<strong>Stability:</strong> nothing in v0 is stable — fields,
+vocabularies, and URIs may change without migration support until v1;
+implementers should pin to the dated draft they build against.</p>
+<hr />
+<h2 id="0--why-this-exists">0 · Why this exists</h2>
+<p>Soon you'll be everywhere — and the only question left is whether
+it's really you.</p>
+<p>Agents already act across organizational boundaries: they negotiate,
+book, file, pay. Every serious security framework now agrees on the
+foundation — <em>without verifiable identity you cannot enforce access
+controls, maintain audit trails, or attribute actions to specific
+agents</em> (Anthropic, <em>Zero Trust for AI Agents</em>, 2026). But
+identity alone only answers <em>who</em>. Delegation needs two more
+answers, one on each side of the act:</p>
+<ul>
+<li><strong>Before the act:</strong> <em>what is this agent allowed to
+do, for whom, until when?</em> Today the answer is a policy — a prompt,
+a config file, a promise. Policy is a promise; a
+<strong>mandate</strong> is a proof.</li>
+<li><strong>After the act:</strong> <em>who did what, under whose
+authority?</em> Today the answer is a log line the operator controls and
+nobody else can verify. A log is a claim; a <strong>receipt</strong> is
+a proof.</li>
+</ul>
+<p>The Proof Pair is those two artifacts, specified together:</p>
+<ul>
+<li>A <strong>mandate</strong> is authority you can verify
+<em>before</em> the act — a verifiable credential issued from a human
+(or organizational) DID to an agent DID: scoped, expiring, revocable,
+and attenuate-only down delegation chains.</li>
+<li>A <strong>receipt</strong> is attribution you can verify
+<em>after</em> it — a signed, hash-chained, owner-side record binding an
+action to the agent that performed it and the mandate that authorized
+it, without disclosing the action's content.</li>
+</ul>
+<p>They are one specification, not two, because they share one
+invariant: <strong>every receipt references a
+<code>mandate_id</code>.</strong> The vocabulary an action is authorized
+in (the mandate's grant) is the vocabulary it is recorded in (the
+receipt's action). Verify the pair together and delegation becomes
+provable at both ends: <em>mandate in, receipt out.</em></p>
+<p><strong>What this spec deliberately is:</strong> the schema and
+verification rules — open, portable, implementable by anyone on any
+DID/VC stack. <strong>What it deliberately is not:</strong> an
+implementation, a service, or a trust registry. Defensibility for any
+operator of these rails lives in what a schema cannot carry — occupying
+both ends of it (issuance at government grade; enforcement at the
+tool-call boundary of a running agent OS), and the jurisdictional
+anchoring and distribution earned around it. That is precisely why the
+schema can be fully open.</p>
+<h3 id="01--conventions">0.1 · Conventions</h3>
+<p>The key words <strong>MUST</strong>, <strong>MUST NOT</strong>,
+<strong>SHALL</strong>, <strong>SHOULD</strong>, <strong>SHOULD
+NOT</strong>, and <strong>MAY</strong> are to be interpreted as
+described in RFC 2119 / RFC 8174.</p>
+<p><strong>Terminology:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Principal</strong></td>
+<td>The human or organization on whose behalf an agent acts. Identified
+by a DID. The <strong>human root of trust</strong> is the principal DID
+at the top of every chain.</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>An autonomous software actor holding its own DID and keypair, acting
+under a mandate.</td>
+</tr>
+<tr>
+<td><strong>Verifier</strong></td>
+<td>Any party (portal, counterparty agent, service, auditor) that checks
+a mandate before honoring an action, or checks a receipt after one.</td>
+</tr>
+<tr>
+<td><strong>Deployment credential</strong></td>
+<td>The prerequisite "birth certificate" credential binding an agent DID
+to its deployer/owner DID (out of scope here; profiled in the
+SovraID-for-Agents credential family). This spec assumes it exists.</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>A discrete, identifiable act an agent performs against a
+counterparty: a booking, a payment, a filing, a presentation, a message
+that commits its principal.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1--architecture-in-one-picture">1 · Architecture in one
+picture</h2>
+<pre><code>  PRINCIPAL (human DID — the root of trust)
+      │  issues
+      ▼
+  MANDATE (VC: scoped · expiring · revocable · attenuate-only)
+      │  held + presented by
+      ▼
+  AGENT (agent DID + keypair) ──── acts against ────▶ COUNTERPARTY
+      │                                                   │ verifies mandate
+      │  signs                                            │ BEFORE honoring
+      ▼                                                   ▼
+  RECEIPT (signed · hash-chained · owner-side · references mandate_id)
+      │
+      ▼
+  RECEIPT CHAIN — verifiable by anyone, content-private by default</code></pre>
+<p>Authority flows <strong>down</strong> (principal → agent → sub-agent,
+attenuating at every hop). Attribution flows <strong>back up</strong>
+(receipt → mandate → agent → deployer → principal). The chain of <em>who
+allowed this</em> and the chain of <em>who did this</em> meet at the
+<code>mandate_id</code>.</p>
+<hr />
+<h2 id="2--part-i--the-mandate-credential">2 · Part I — The Mandate
+credential</h2>
+<h3 id="21--format">2.1 · Format</h3>
+<p>A mandate is a <strong>W3C Verifiable Credential in SD-JWT VC
+format</strong> (IETF <code>draft-ietf-oauth-sd-jwt-vc</code>), with
+<strong>key-binding (KB-JWT)</strong> to the agent holder and
+<strong>Ed25519</strong> signatures as the baseline algorithm.</p>
+<ul>
+<li>Credential type (<code>vct</code>):
+<code>https://the-aios.org/proof-pair/vct/mandate/v0</code></li>
+<li>Selective disclosure: claim-level, per SD-JWT. An agent proves
+<em>"I may spend ≤ $X for org Y"</em> without revealing the full grant
+set.</li>
+<li>Holder binding: the <code>cnf</code> claim MUST contain the agent's
+public key; presentations MUST carry a KB-JWT over the verifier's nonce
+and audience.</li>
+</ul>
+<blockquote>
+<p><strong>Deployment note (non-normative).</strong> <strong>SD-JWT VC
+is the only normative mandate format in v0</strong> <em>(resolved
+2026-07-04)</em>. Rails that historically issued agent credentials as
+JSON-LD VCs with BBS+ selective disclosure can express the same claim
+set in that envelope as a <strong>legacy bridge</strong>, but such
+credentials are not conformant mandates; issuance should migrate to
+SD-JWT VC.</p>
+</blockquote>
+<h3 id="22--claims">2.2 · Claims</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Type</th>
+<th>Req</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td>DID</td>
+<td>MUST</td>
+<td>The <strong>issuing principal</strong> — a human or org DID. For a
+root mandate this is the human root of trust. For a delegated mandate
+this is the delegating <em>agent's</em> DID (§2.4).</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>DID</td>
+<td>MUST</td>
+<td>The agent DID receiving authority.</td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td>string</td>
+<td>MUST</td>
+<td>The <strong><code>mandate_id</code></strong> — globally unique.
+Every receipt references this value.</td>
+</tr>
+<tr>
+<td><code>iat</code> / <code>nbf</code></td>
+<td>epoch s</td>
+<td>MUST</td>
+<td>Issued-at / not-before.</td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>epoch s</td>
+<td>MUST</td>
+<td>Expiry. <strong>Short-lived by design</strong> — operator-set,
+hours-to-days for service mandates. Issuers MUST NOT default to
+long-lived mandates (the observed anti-pattern this spec kills: a
+hard-coded 365-day expiry on an authority credential).</td>
+</tr>
+<tr>
+<td><code>cnf</code></td>
+<td>JWK/kid</td>
+<td>MUST</td>
+<td>Holder key confirmation (KB-JWT binding).</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>string</td>
+<td>SHOULD</td>
+<td>The role the mandate authorizes (<code>front-desk</code>,
+<code>bookkeeper</code>, <code>negotiator</code>) — the human-legible
+summary of the grant set.</td>
+</tr>
+<tr>
+<td><code>grants</code></td>
+<td>object</td>
+<td>MUST</td>
+<td>The scoped authority (§2.3).</td>
+</tr>
+<tr>
+<td><code>preferences</code></td>
+<td>object</td>
+<td>MAY</td>
+<td>Preference claims — <em>how</em> to act within the grant
+(<em>"within budget X, prefer Y"</em>). Advisory to the agent,
+disclosable to counterparties; verifiers MUST NOT treat preferences as
+authority.</td>
+</tr>
+<tr>
+<td><code>delegation</code></td>
+<td>object</td>
+<td>MUST if delegated</td>
+<td>Chain encoding (§2.4): <code>parent_mandate_id</code>,
+<code>depth</code>, <code>max_depth</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>MUST</td>
+<td>Revocation reference (§2.5).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23--the-grants-object--scoped-authority">2.3 · The
+<code>grants</code> object — scoped authority</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;grants&quot;</span><span class="er">:</span> <span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;service_actions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;hotel.checkin.present_identity&quot;</span><span class="ot">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;hotel.checkin.present_reservation&quot;</span><span class="ot">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;hotel.checkin.receive_room_key&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;caps&quot;</span><span class="fu">:</span>            <span class="fu">{</span> <span class="dt">&quot;spend&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;amount&quot;</span><span class="fu">:</span> <span class="st">&quot;0&quot;</span><span class="fu">,</span> <span class="dt">&quot;currency&quot;</span><span class="fu">:</span> <span class="st">&quot;USD&quot;</span> <span class="fu">},</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                       <span class="dt">&quot;rate&quot;</span><span class="fu">:</span>  <span class="fu">{</span> <span class="dt">&quot;actions_per_day&quot;</span><span class="fu">:</span> <span class="dv">20</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;data_domains&quot;</span><span class="fu">:</span>    <span class="ot">[</span><span class="st">&quot;identity.name&quot;</span><span class="ot">,</span> <span class="st">&quot;identity.dateOfBirth&quot;</span><span class="ot">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;reservation.*&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;counterparty_policy&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;allow_did_methods&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;did:quarkid&quot;</span><span class="ot">,</span> <span class="st">&quot;did:web&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                            <span class="dt">&quot;require_credentials&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;OrganizationCredential&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                            <span class="dt">&quot;allow&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;did:web:hotel.example&quot;</span><span class="ot">]</span> <span class="fu">},</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;escalation&quot;</span><span class="fu">:</span>      <span class="fu">{</span> <span class="dt">&quot;on_out_of_scope&quot;</span><span class="fu">:</span> <span class="st">&quot;refer_to_principal&quot;</span><span class="fu">,</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                       <span class="dt">&quot;contact&quot;</span><span class="fu">:</span> <span class="st">&quot;did:quarkid:sovra:&lt;principal&gt;&quot;</span> <span class="fu">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<ul>
+<li><strong><code>service_actions</code></strong> (MUST): an
+<strong>allowlist</strong> of namespaced action identifiers.
+Deny-by-default: an action not named is not authorized. This is the
+vocabulary receipts record against (§4.1) — the same strings, the same
+namespace.</li>
+<li><strong><code>caps</code></strong> (SHOULD): quantitative ceilings —
+spend, rate, volume. Verifiers enforcing caps across multiple actions
+require counters; a stateless verifier MUST at minimum enforce
+per-action caps.</li>
+<li><strong><code>data_domains</code></strong> (SHOULD): the claim/data
+namespaces the agent may disclose or draw on (subsumes
+knowledge-scoping: which corpus folders, which identity attributes).
+Wildcards allowed on trailing segments only.</li>
+<li><strong><code>counterparty_policy</code></strong> (MAY): who the
+agent may transact with — allowlists, required counterparty credentials,
+DID-method constraints.</li>
+<li><strong><code>escalation</code></strong> (SHOULD): what the agent
+must do at the boundary — the machine-readable form of <em>"stop and
+ask."</em> Escalations MUST reach the principal (this is a liveness
+requirement on implementations, not just a schema field).</li>
+</ul>
+<h3 id="24--delegation--attenuate-only-n-level">2.4 · Delegation —
+attenuate-only, N-level</h3>
+<p>Agents delegate to sub-agents by issuing <strong>child
+mandates</strong>. Rules:</p>
+<ol type="1">
+<li>A child mandate's <code>iss</code> is the delegating agent's DID;
+its <code>delegation.parent_mandate_id</code> MUST reference the
+parent's <code>jti</code>; <code>delegation.depth</code> MUST equal
+parent depth + 1.</li>
+<li><strong>Attenuation is mandatory and total:</strong> the child's
+<code>service_actions</code> MUST be a subset of the parent's; every cap
+MUST be ≤ the parent's; <code>data_domains</code> MUST be a subset;
+<code>exp</code> MUST be ≤ the parent's <code>exp</code>. A child
+mandate MUST NOT expand authority on any axis. (Rule adopted from the
+AIP capability-overlay discipline: <em>overlays attenuate, never
+expand.</em>)</li>
+<li><code>delegation.max_depth</code> on the <strong>root</strong>
+mandate bounds the chain. A verifier MUST reject any mandate whose depth
+exceeds the root's declared <code>max_depth</code>. Root issuers SHOULD
+declare <code>max_depth</code> explicitly; <strong>RECOMMENDED value for
+production: 2</strong> (principal → agent → sub-agent). Default when the
+root is silent: <strong>1</strong> (no sub-delegation) — conservative by
+default. Verifiers MAY enforce a stricter local ceiling. <em>(Resolved
+2026-07-04.)</em></li>
+<li>Verifiers MUST be able to walk the chain to the root: each parent
+mandate is either presented alongside the child or resolvable by
+<code>mandate_id</code>. The root's <code>iss</code> MUST be a principal
+DID (human or org) — <strong>every valid chain terminates at a
+human-or-institution root of trust.</strong> This termination rule is
+the single largest semantic difference between this spec and
+processor-anchored delegation schemes (Appendix A).</li>
+<li>Revoking a parent revokes the subtree: a verifier MUST treat a
+mandate as revoked if any ancestor is revoked or expired.</li>
+</ol>
+<h3 id="25--revocation">2.5 · Revocation</h3>
+<p>A mandate carries a <code>status</code> object referencing a
+revocation mechanism. Revocation MUST propagate in seconds-to-minutes,
+not CRL-hours — a compromised agent must be stoppable faster than it can
+act.</p>
+<p>The layered model:</p>
+<ul>
+<li><strong>Layer 1 — short TTL (MUST).</strong> Expiry is the primary
+containment. Mandates are cheap to re-issue; long-lived mandates are a
+design smell.</li>
+<li><strong>Layer 2 — status check (MUST for mandates &gt; 24h TTL,
+SHOULD otherwise).</strong> <code>status</code> references a checkable
+list/registry; verifiers MUST check it when present.</li>
+<li><strong>Layer 3 — revocation → ejection (SHOULD, systems).</strong>
+Long-lived <em>sessions</em> authorized by a mandate (room membership,
+standing connections) SHOULD re-verify on a cadence and on revocation
+events, and terminate on failure — revocation ends <em>presence</em>,
+not merely presentability.</li>
+</ul>
+<blockquote>
+<p><strong>Layer-2 mechanism (resolved 2026-07-04).</strong> <strong>W3C
+Bitstring Status List is the single normative revocation mechanism in
+v0.</strong> Other registries (e.g. a private
+<code>credentialStatus</code> registry) MAY operate as
+<strong>conforming implementations</strong> whose entries validate
+against the same semantics — but interoperable verifiers are only
+REQUIRED to support Bitstring.</p>
+</blockquote>
+<p>Status semantics (aligned with the production lifecycle):
+<code>ACTIVE → SUSPENDED</code> (reversible) <code>→ REVOKED</code>
+(terminal). A SUSPENDED mandate MUST verify as <em>not currently
+valid</em>; verifiers MAY distinguish suspension from revocation in
+error reporting.</p>
+<h3 id="26--verification-procedure-normative">2.6 · Verification
+procedure (normative)</h3>
+<p>A verifier presented with a mandate for a proposed action MUST
+perform, in order:</p>
+<ol type="1">
+<li><strong>Format + signature.</strong> Parse the SD-JWT VC; resolve
+<code>iss</code>'s DID document; verify the issuer signature.</li>
+<li><strong>Holder binding.</strong> Verify the KB-JWT: signed by the
+key in <code>cnf</code>, over the verifier's fresh nonce and correct
+audience. Reject replays.</li>
+<li><strong>Temporal validity.</strong>
+<code>nbf ≤ now &lt; exp</code>.</li>
+<li><strong>Status.</strong> Check the <code>status</code> mechanism
+(per §2.5). Reject SUSPENDED/REVOKED.</li>
+<li><strong>Chain to root.</strong> If <code>delegation</code> is
+present, obtain and verify every ancestor (steps 1–4 each), enforce
+attenuation on every axis at every hop, enforce <code>max_depth</code>,
+and confirm the root <code>iss</code> is an acceptable principal DID
+(per the verifier's trust policy — e.g. <code>trustedIssuers</code>, an
+issuer registry, or a presented Deployment credential binding agent to
+owner).</li>
+<li><strong>Scope.</strong> Confirm the proposed action's identifier ∈
+<code>grants.service_actions</code>; confirm caps, data domains, and
+counterparty policy are satisfied.</li>
+<li><strong>Decision.</strong> Any failure ⇒ <strong>reject with a
+proof-carrying error</strong> (which check failed, on what evidence). An
+out-of-scope action is rejected <em>cryptographically demonstrably</em>,
+not by policy prose.</li>
+</ol>
+<p>A verifier MUST NOT honor authority implied by context, history, or
+deployment — <strong>authority is only what the mandate shows.</strong>
+(This kills the confused deputy: authority is presented per action or
+per session, never inherited.)</p>
+<h3 id="27--issuance--presentation-transport-non-normative">2.7 ·
+Issuance + presentation transport (non-normative)</h3>
+<p>Mandates are transport-agnostic. Profiled bindings:
+<strong>OID4VCI</strong> for issuance, <strong>OID4VP</strong> (DCQL)
+for presentation to HTTP verifiers, <strong>DIDComm v2</strong>
+present-proof for agent-to-agent and mailbox/mediator delivery (the
+headless-wallet path: authority on-device, delivery hosted). The
+protocol does not care that the holder wallet is headless.</p>
+<hr />
+<h2 id="3--part-ii--the-receipt">3 · Part II — The Receipt</h2>
+<h3 id="31--what-a-receipt-is">3.1 · What a receipt is</h3>
+<p>A receipt is a <strong>compact signed record</strong> (JWS, not a VC)
+produced by the agent <strong>after</strong> each mandated action. It
+binds <em>action → agent → mandate</em> into a hash chain that anyone
+can verify and no one can rewrite — while keeping the action's content
+private. (What the chain proves — and what it deliberately does not,
+such as completeness against an agent that silently declines to record —
+is stated plainly in Appendix C.)</p>
+<p>Design properties:</p>
+<ul>
+<li><strong>Signed</strong> — with the agent's key; attribution is
+cryptographic, not asserted.</li>
+<li><strong>Hash-chained</strong> — each receipt commits to its
+predecessor; the chain is append-only and tamper-evident.</li>
+<li><strong>Owner-side</strong> — the principal holds the chain (their
+agent's flight recorder). Counterparties hold the receipts of
+interactions they were party to.</li>
+<li><strong>Content-private</strong> — the receipt carries
+<em>hashes</em> of action content, never the content. End-to-end
+encryption of the underlying interaction is preserved; disclosure of
+content is a separate, consented act.</li>
+</ul>
+<p><strong>Birth rule:</strong> receipts are born at <strong>service
+actions</strong> — discrete, high-stakes, low-volume acts (per §0.1's
+Action definition). Implementations MUST NOT require receipting of every
+message in a conversation; chat-level receipting is a scale decision
+outside v0.</p>
+<h3 id="32--structure">3.2 · Structure</h3>
+<p>JWS payload (JSON, canonicalized per RFC 8785 before signing):</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;vct&quot;</span><span class="fu">:</span>              <span class="st">&quot;https://the-aios.org/proof-pair/vct/receipt/v0&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;receipt_id&quot;</span><span class="fu">:</span>       <span class="st">&quot;urn:receipt:9f2c…&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;seq&quot;</span><span class="fu">:</span>              <span class="dv">42</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;chain_id&quot;</span><span class="fu">:</span>         <span class="st">&quot;room:!abc:matrix.the-aios.com&quot;</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;prev_receipt_hash&quot;</span><span class="fu">:</span><span class="st">&quot;sha256:1b4e…&quot;</span><span class="fu">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;action&quot;</span><span class="fu">:</span>           <span class="st">&quot;hotel.checkin.receive_room_key&quot;</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;action_hash&quot;</span><span class="fu">:</span>      <span class="st">&quot;sha256:77d1…&quot;</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mandate_id&quot;</span><span class="fu">:</span>       <span class="st">&quot;urn:mandate:5aa0…&quot;</span><span class="fu">,</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;agent_did&quot;</span><span class="fu">:</span>        <span class="st">&quot;did:quarkid:sovra:agent…&quot;</span><span class="fu">,</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;counterparty_did&quot;</span><span class="fu">:</span> <span class="st">&quot;did:web:hotel.example&quot;</span><span class="fu">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ts&quot;</span><span class="fu">:</span>               <span class="dv">1783958400</span><span class="fu">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;outcome&quot;</span><span class="fu">:</span>          <span class="st">&quot;executed&quot;</span><span class="fu">,</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;receipt_ref&quot;</span><span class="fu">:</span>      <span class="kw">null</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Req</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>receipt_id</code></td>
+<td>MUST</td>
+<td>Globally unique.</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>MUST</td>
+<td>Monotonic position in the chain, starting at 1.</td>
+</tr>
+<tr>
+<td><code>chain_id</code></td>
+<td>MUST</td>
+<td>The chain scope — one chain <strong>per room / per counterparty
+relationship</strong> (e.g. a Forum room id). Chains are scoped so
+disclosure of one relationship's chain reveals nothing about
+others.</td>
+</tr>
+<tr>
+<td><code>prev_receipt_hash</code></td>
+<td>MUST</td>
+<td>SHA-256 of the previous receipt's complete JWS. Genesis receipts
+(<code>seq: 1</code>) use the SHA-256 of <code>chain_id</code>.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>MUST</td>
+<td>The action identifier — <strong>the same namespaced string that
+appeared in the authorizing mandate's
+<code>grants.service_actions</code></strong>. This is the pair's shared
+vocabulary.</td>
+</tr>
+<tr>
+<td><code>action_hash</code></td>
+<td>MUST</td>
+<td>SHA-256 over the canonicalized action record (request + response
+material as the implementation profile defines). Both parties to the
+action can recompute it from their own copy; no one else learns the
+content.</td>
+</tr>
+<tr>
+<td><code>mandate_id</code></td>
+<td>MUST</td>
+<td>The <code>jti</code> of the mandate under which the action was
+performed. <strong>The pair's junction.</strong></td>
+</tr>
+<tr>
+<td><code>agent_did</code></td>
+<td>MUST</td>
+<td>The acting agent.</td>
+</tr>
+<tr>
+<td><code>counterparty_did</code></td>
+<td>MUST</td>
+<td>The other party to the action (or <code>null</code> for
+principal-internal acts — SHOULD be rare).</td>
+</tr>
+<tr>
+<td><code>ts</code></td>
+<td>MUST</td>
+<td>Action timestamp (epoch s). MUST fall within the referenced
+mandate's validity window.</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>SHOULD</td>
+<td><code>executed</code> · <code>rejected</code> ·
+<code>escalated</code> — rejections and escalations deserve receipts
+too; a refusal you can prove is half the trust story.</td>
+</tr>
+<tr>
+<td><code>receipt_ref</code></td>
+<td>MAY</td>
+<td>Reference to an execution-verification receipt (e.g. a CommitLLM
+inference receipt) binding the action to the exact committed model that
+produced it. Optional; open-weight deployments only.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33--signing">3.3 · Signing</h3>
+<ul>
+<li>Receipts MUST be signed by the agent identified in
+<code>agent_did</code>, with a key resolvable from its DID
+document.</li>
+<li>Baseline algorithm: <strong>Ed25519</strong> (EdDSA), matching the
+credential-key discipline of the mandate rails.</li>
+<li><strong>Key separation (resolved 2026-07-04):</strong> receipts MUST
+be signed with a <strong>dedicated receipt-signing key</strong> under
+the same agent DID — declared in the DID document with a distinct
+verification-relationship purpose, and bound to the agent's identity via
+its deployment credential. Purpose-scoped keys rotate independently:
+rotating the credential key never orphans chain verification, and
+receipts routinely outlive rotated credentials.</li>
+</ul>
+<h3 id="34--chaining--verification-procedure-normative">3.4 · Chaining +
+verification procedure (normative)</h3>
+<p>To verify a receipt chain, a verifier MUST:</p>
+<ol type="1">
+<li><strong>Per-receipt signature.</strong> Resolve
+<code>agent_did</code>; verify each JWS.</li>
+<li><strong>Chain integrity.</strong> For each receipt with
+<code>seq</code> n &gt; 1: <code>prev_receipt_hash</code> equals SHA-256
+of receipt n−1's JWS; <code>seq</code> increments by exactly 1;
+<code>ts</code> is non-decreasing. Genesis rule per §3.2.</li>
+<li><strong>Mandate junction.</strong> Resolve <code>mandate_id</code>
+(presented alongside the chain, or resolvable): the mandate MUST verify
+per §2.6 <em>as of</em> <code>ts</code> (temporal containment:
+<code>mandate.nbf ≤ ts &lt; mandate.exp</code>), and <code>action</code>
+MUST ∈ that mandate's <code>grants.service_actions</code>. A receipt
+whose action was outside its own mandate is a <strong>self-incriminating
+record</strong> — chain-valid but authority-invalid; verifiers MUST
+report the distinction.</li>
+<li><strong>Content check (optional, bilateral).</strong> A party to the
+action MAY recompute <code>action_hash</code> from its own record and
+confirm equality — proving <em>this specific content</em> is what the
+chain attests, without third-party disclosure.</li>
+</ol>
+<p><strong>Handover.</strong> A principal (or their agent) MAY hand a
+chain — whole or a contiguous slice — to an auditor or counterparty. The
+chain verifies stand-alone: signatures, links, junctions, roots.
+<em>This handover is the demo: the receipt chain, handed over, verified
+in front of you.</em></p>
+<p><strong>Gaps.</strong> A verifier can detect <em>tampering</em> and
+<em>reordering</em>, but absence of receipts (an agent that silently
+didn't record) is detectable only bilaterally — the counterparty holds
+its own copy of receipts for actions it witnessed. v0 makes no
+global-ordering or completeness claim beyond per-chain continuity.
+<strong>Checkpoint anchoring (resolved 2026-07-04): deferred to
+v0.1</strong>, with the path logged so implementers can plan for it:
+v0.1 will define an OPTIONAL periodic commitment of the chain-head hash
+to a public registry (ERC-8004 validation registry / SovraChain),
+upgrading completeness to publicly-provable. The addition is purely
+additive — a published hash — and requires no migration of v0 chains; it
+activates once the production L2 is live.</p>
+<h3 id="35--storage-non-normative">3.5 · Storage (non-normative)</h3>
+<p>The reference deployment stores chains <strong>owner-side</strong>
+(the principal's infrastructure or their hosted endpoint), one chain per
+room/relationship, with counterparties retaining their own copies of
+receipts they were party to. Hosted receipt-chain custody ("the vault"
+rail of an endpoint service) is an operational offering <em>on top
+of</em> this spec, not part of it — see the governance companion.</p>
+<hr />
+<h2 id="4--part-iii--the-pair-invariants-why-this-is-one-spec">4 · Part
+III — The pair invariants (why this is one spec)</h2>
+<p>These invariants are the one-spec rule made normative. An
+implementation that satisfies Parts I and II separately but violates
+these is <strong>not</strong> a Proof Pair implementation:</p>
+<ol type="1">
+<li><strong>The junction.</strong> Every receipt MUST reference the
+authorizing mandate by <code>mandate_id</code>, and that mandate MUST be
+verifiable per §2.6 at the receipt's <code>ts</code>. No orphan
+receipts; no unaccounted authority.</li>
+<li><strong>One vocabulary.</strong> The receipt's <code>action</code>
+value and the mandate's <code>grants.service_actions</code> entries are
+drawn from the <strong>same namespaced action vocabulary</strong>.
+Authorization and attribution speak one language; scope checks and audit
+queries are the same string match.</li>
+<li><strong>Temporal containment.</strong>
+<code>mandate.nbf ≤ receipt.ts &lt; mandate.exp</code> — no receipt
+outside its mandate's life.</li>
+<li><strong>One key discipline.</strong> Mandate holder-binding keys and
+receipt-signing keys resolve from the <strong>same agent DID
+document</strong>. One identity, both directions.</li>
+<li><strong>Root termination.</strong> Walking <em>up</em> from any
+receipt — receipt → mandate → (delegation chain) → root — MUST terminate
+at a principal DID: a human or institution. <strong>Attribution that
+terminates at a human is the category.</strong> ("Verifiable,
+owner-bound, revocable agent identity — that is the category.")</li>
+</ol>
+<p>Together: <em>mandate in, receipt out.</em> Authority is proven
+before the act, attribution is provable after it, and the two proofs are
+one object viewed from both sides of the moment the action happens.</p>
+<hr />
+<h2 id="appendix-a--ap2-compilation--the-cashable-bridge">Appendix A ·
+AP2 compilation — the cashable bridge</h2>
+<p>Google's <strong>Agent Payments Protocol (AP2)</strong> independently
+arrived at signed user-intent artifacts for agent commerce —
+<strong>Intent Mandates</strong> (what the user authorized the agent to
+seek) and <strong>Cart Mandates</strong> (the specific transaction
+approved). The naming convergence is strategic luck; the generalization
+is the claim: <strong>AP2 mandates are payment-scoped renderings of the
+general mandate this spec defines.</strong></p>
+<h3 id="a1--sovra-mandate--ap2-intent-mandate">A.1 · Sovra Mandate → AP2
+Intent Mandate</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Proof Pair mandate</th>
+<th>AP2 Intent Mandate</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code> (principal DID)</td>
+<td>user identity (processor account)</td>
+<td><strong>The delta (A.3):</strong> AP2's chain terminates at a
+processor account; ours at a DID with a verifiable human/institutional
+root.</td>
+</tr>
+<tr>
+<td><code>sub</code> + <code>cnf</code> (agent DID + key)</td>
+<td>agent identity</td>
+<td>AP2 assumes platform-attested agents; a Deployment credential is a
+portable upgrade.</td>
+</tr>
+<tr>
+<td><code>grants.service_actions</code></td>
+<td>intent scope (what may be sought/purchased)</td>
+<td>Compile the payment-relevant subset; non-payment actions have no AP2
+rendering.</td>
+</tr>
+<tr>
+<td><code>grants.caps.spend</code></td>
+<td>spending limits</td>
+<td>Direct mapping.</td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>mandate expiry</td>
+<td>Direct mapping.</td>
+</tr>
+<tr>
+<td><code>preferences</code></td>
+<td>shopping preferences</td>
+<td>Direct mapping (AP2's context slot).</td>
+</tr>
+<tr>
+<td><code>delegation</code> (attenuate-only chain)</td>
+<td>—</td>
+<td>No AP2 equivalent; sub-delegation collapses to the leaf agent at
+compilation.</td>
+</tr>
+<tr>
+<td><code>status</code> (revocation)</td>
+<td>mandate cancellation</td>
+<td>AP2 cancels within the processor; ours revokes at the credential
+layer, portably.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>Cart Mandate</strong> corresponds to a <em>single-action,
+fully-attenuated leaf mandate</em> (one action, exact amount, immediate
+expiry) — the degenerate case of §2.4.</p>
+<h3 id="a2--receipts--ap2-evidence">A.2 · Receipts ↔︎ AP2 evidence</h3>
+<p>AP2's transaction records serve disputes <em>inside</em> the payment
+network. A Proof Pair receipt generalizes this: <code>action_hash</code>
++ <code>mandate_id</code> + chain position give
+<strong>network-independent, cryptographically portable</strong>
+evidence — the same dispute artifact whether the action was a payment, a
+filing, or a check-in. Where AP2 executes the payment, the receipt
+records it: <code>action: "payments.ap2.cart.execute"</code>,
+<code>action_hash</code> over the Cart Mandate.</p>
+<h3 id="a3--the-delta-ap2-cannot-express">A.3 · The delta AP2 cannot
+express</h3>
+<p>AP2's trust chain terminates at a <strong>processor account</strong>
+— sufficient for charge disputes, silent on <em>who the human behind the
+account is</em> and on any action that isn't a payment. The Proof Pair
+chain terminates at a <strong>human root of trust</strong> — a DID whose
+holder can be verified against government-grade identity rails. For
+regulated, cross-institutional, or governmental delegation (an agent
+filing on behalf of a citizen), account-rooted authority is not enough.
+<strong>Compile down to AP2 for payments; keep the root for everything
+AP2 can't answer.</strong></p>
+<h3 id="a4--oauthrar-rendering-the-other-gateway">A.4 · OAuth/RAR
+rendering (the other gateway)</h3>
+<p>For OAuth-speaking services, a mandate SHOULD compile to <strong>RAR
+(RFC 9396) <code>authorization_details</code></strong>:
+<code>service_actions</code> → <code>actions</code>,
+<code>data_domains</code> →
+<code>datatypes</code>/<code>locations</code>, caps → custom fields,
+<code>exp</code> → token lifetime. Delegation chains render to
+<strong>RFC 8693 token-exchange</strong> chains. The mandate is the
+source of truth; RAR is one rendering; AP2 is another. <em>The
+credential is the authority; gateway tokens are its shadows.</em></p>
+<hr />
+<h2 id="appendix-b--standards-strip">Appendix B · Standards strip</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Role in this spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W3C DID + VC data model</strong></td>
+<td>Identity + credential substrate; every actor is a DID.</td>
+</tr>
+<tr>
+<td><strong>SD-JWT VC (IETF)</strong></td>
+<td>Mandate format: selective disclosure + KB-JWT holder binding.</td>
+</tr>
+<tr>
+<td><strong>OID4VC (OID4VCI / OID4VP)</strong></td>
+<td>Issuance + presentation transports (headless holders are conformant
+holders).</td>
+</tr>
+<tr>
+<td><strong>DIDComm v2</strong></td>
+<td>Agent-to-agent + mailbox/mediator transport; present-proof
+binding.</td>
+</tr>
+<tr>
+<td><strong>ERC-8004 (Trustless Agents)</strong></td>
+<td>Public anchor rails: agent DIDs registrable in the identity
+registry; chain checkpoints publishable to the validation registry
+(§3.4, if adopted).</td>
+</tr>
+<tr>
+<td><strong>AP2</strong></td>
+<td>Payment-scoped compilation target (Appendix A).</td>
+</tr>
+<tr>
+<td><strong>RAR RFC 9396 / RFC 8693</strong></td>
+<td>OAuth compilation target + verifiable delegation chains.</td>
+</tr>
+<tr>
+<td><strong>Bitstring Status List (W3C)</strong></td>
+<td>Candidate normative revocation mechanism (§2.5).</td>
+</tr>
+<tr>
+<td><strong>RFC 8785 (JCS)</strong></td>
+<td>Canonicalization for <code>action_hash</code> + receipt
+signing.</td>
+</tr>
+<tr>
+<td><strong>C2PA</strong></td>
+<td>Pattern source for the receipt chain: signed, append-only manifest
+discipline, applied to actions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="appendix-c--honest-limits-state-these-never-oversell">Appendix C
+· Honest limits (state these; never oversell)</h2>
+<ol type="1">
+<li><strong>Verification at presentation, not during execution.</strong>
+A mandate proves authorization; it does not prove the running agent
+still matches the authorized one mid-flight. Mitigations: short TTLs,
+session-bound presentations, attestation claims in the Deployment
+credential; <code>receipt_ref</code> closes the model-integrity slice
+for open-weight deployments. Full runtime drift detection is an industry
+open problem.</li>
+<li><strong>Completeness is bilateral in v0.</strong> Missing receipts
+are detectable by counterparties, not by third parties (§3.4 gap;
+checkpoint anchoring would narrow it).</li>
+<li><strong>Semantics of <code>action_hash</code> are
+profile-defined.</strong> The spec fixes <em>that</em> content is
+committed, not <em>which bytes</em> every implementation includes —
+implementation profiles MUST define their canonical action record.</li>
+<li><strong>A mandate is authority, not judgment.</strong> Nothing here
+makes an agent act wisely inside its scope; it makes the scope provable
+and the acts attributable.</li>
+<li><strong>Content-private is not metadata-private.</strong>
+<code>chain_id</code>, <code>counterparty_did</code>, action
+identifiers, and timestamps reveal who transacts with whom, when, and in
+what class of action — even with all content hashed. Chains are
+deliberately scoped per relationship to compartmentalize this;
+disclosure of a chain is itself a consented act; metadata-minimizing
+profiles are future work.</li>
+<li><strong>Erasure vs append-only.</strong> Receipts referencing the
+agents of natural persons interact with data-protection erasure rights.
+By design, chains are per-relationship and owner-side — deleting a
+relationship's chain is deleting a file you hold, and counterparties
+retain only receipts of interactions they were party to. Cross-party
+erasure semantics are profile-defined; implementations targeting
+regulated deployments MUST define them.</li>
+</ol>
+<hr />
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li><strong>v0 — 2026-07-04.</strong> Initial public draft. All v0
+design decisions resolved: SD-JWT VC as the single normative mandate
+format · W3C Bitstring Status List as the single normative revocation
+mechanism · dedicated receipt-signing key · recommended production
+delegation depth of 2 (verifier-configurable) · checkpoint anchoring
+deferred to v0.1 with the path logged in §3.4.</li>
+</ul>
+<hr />
+
+<div class="foot">
+  <p><strong>License.</strong> This specification's text is published under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>, with a patent non-assertion commitment for implementations. Anyone may implement it; implementations, deployments, services, and trust registries built on it remain their owners' own.</p>
+  <p>Canonical home: <code>https://the-aios.org/proof-pair/</code> · Maintained by the AIOS Guardian · <a href="/">the-aios.org</a> · <a href="https://the-aios.com">the-aios.com</a> · <a href="https://sovra.io">sovra.io</a></p>
+</div>
+</main>
+</body>
+</html>

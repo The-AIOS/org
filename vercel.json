@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/proof-pair/vct/:path*", "destination": "/proof-pair/" }
+  ]
+}
