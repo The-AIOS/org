@@ -5,7 +5,7 @@ The **Guardian / commons** surface for [The AIOS](https://the-aios.com) — plus
 - `/` → **the-aios.org** — the commons: the open framework, its license, and its name, kept free and held in trust.
 - `/plugins` → **the marketplace** — plugins, credentials, and extensions from the ecosystem; where vendors and coaches set up shop.
 
-Both are branded placeholder heroes for now (The-AIOS product brand: coral `#ff5d4d` · Inter · deep black).
+Both are branded placeholder heroes for now (The AIOS brand: coral `#ff5d4d` · Inter · deep black).
 
 ## Deploy
 
